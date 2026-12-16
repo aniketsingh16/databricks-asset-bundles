@@ -1,0 +1,22 @@
+resources:
+  pipelines:
+    pipeline_demo_pipeline:
+      name: demo_pipeline
+      libraries:
+        - glob:
+            include: ../../src/pipelines/demo_pipeline/transformations/**
+      schema: bronze
+      continuous: false
+      development: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog_name}
+      serverless: true
+      root_path: ../../src/pipelines/demo_pipeline
+      parent_path: /Workspace/Users/aniketsingh1602@gmail.com
+      path: /Workspace/Users/aniketsingh1602@gmail.com/demo_pipeline
+      testing:
+        sources:
+          - glob:
+              include: /Workspace/Users/aniketsingh1602@gmail.com/New Pipeline 2026-12-16
+                22:45/tests/**
